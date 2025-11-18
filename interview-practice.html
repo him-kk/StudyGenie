@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Practice - StudyGenie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #9ca3af;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+            --gradient: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #f5f7fb, #eef2ff);
+            color: var(--dark);
+            padding: 20px;
+        }
+
+        .interview-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .interview-header {
+            background: var(--gradient);
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .interview-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .interview-header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .interview-setup {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .setup-section {
+            margin-bottom: 25px;
+        }
+
+        .setup-section h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .interview-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .interview-type-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interview-type-card:hover {
+            border-color: var(--primary);
+            background: #f5f7ff;
+        }
+
+        .interview-type-card.selected {
+            border-color: var(--primary);
+            background: #f5f7ff;
+        }
+
+        .interview-type-card i {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .interview-type-card h4 {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .interview-type-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+
+        .start-interview-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .start-interview-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .interview-session {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+            display: none;
+        }
+
+        .interview-question {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .question-number {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .question-timer {
+            background: var(--danger);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            background: #1f2937;
+            border-radius: 12px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder {
+            text-align: center;
+        }
+
+        .video-placeholder i {
+            font-size: 64px;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .recording-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--danger);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .recording-indicator.active {
+            display: block;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .interview-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .control-btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 15px;
+        }
+
+        .control-btn.start {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .control-btn.stop {
+            background: var(--danger);
+            color: white;
+        }
+
+        .control-btn.next {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .interview-progress {
+            margin-bottom: 25px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .interview-feedback {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .feedback-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .feedback-score {
+            font-size: 48px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .feedback-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .feedback-comments {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .feedback-comments h4 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .feedback-comments p {
+            line-height: 1.6;
+            color: var(--gray);
+        }
+
+        .interview-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .action-btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 15px;
+        }
+
+        .action-btn.primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .interview-history {
+            margin-top: 25px;
+        }
+
+        .history-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .history-info h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .history-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .history-score {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .interview-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .interview-controls {
+                flex-direction: column;
+            }
+            
+            .control-btn {
+                width: 100%;
+            }
+            
+            .feedback-metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="interview-container">
+        <div class="interview-header">
+            <h1><i class="fas fa-video"></i> Interview Practice</h1>
+            <p>Practice interviews with AI-powered feedback and guidance</p>
+        </div>
+
+        <!-- Interview Setup -->
+        <div id="interviewSetup" class="interview-setup">
+            <div class="setup-section">
+                <h3>Choose Interview Type</h3>
+                <div class="interview-types">
+                    <div class="interview-type-card" data-type="technical" onclick="selectInterviewType('technical')">
+                        <i class="fas fa-code"></i>
+                        <h4>Technical Interview</h4>
+                        <p>Programming, algorithms, and technical skills</p>
+                    </div>
+                    <div class="interview-type-card" data-type="behavioral" onclick="selectInterviewType('behavioral')">
+                        <i class="fas fa-users"></i>
+                        <h4>Behavioral Interview</h4>
+                        <p>Soft skills, teamwork, and problem-solving</p>
+                    </div>
+                    <div class="interview-type-card" data-type="general" onclick="selectInterviewType('general')">
+                        <i class="fas fa-briefcase"></i>
+                        <h4>General Interview</h4>
+                        <p>Mixed questions for general job interviews</p>
+                    </div>
+                    <div class="interview-type-card" data-type="leadership" onclick="selectInterviewType('leadership')">
+                        <i class="fas fa-crown"></i>
+                        <h4>Leadership Interview</h4>
+                        <p>Management and leadership scenarios</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="interviewTitle">Interview Title</label>
+                <input type="text" id="interviewTitle" placeholder="e.g., Software Engineer Position Interview">
+            </div>
+
+            <div class="form-group">
+                <label for="numQuestions">Number of Questions</label>
+                <select id="numQuestions">
+                    <option value="5">5 Questions</option>
+                    <option value="8" selected>8 Questions</option>
+                    <option value="10">10 Questions</option>
+                    <option value="15">15 Questions</option>
+                </select>
+            </div>
+
+            <button class="start-interview-btn" onclick="startInterview()">
+                <i class="fas fa-play"></i> Start Interview Practice
+            </button>
+        </div>
+
+        <!-- Interview Session -->
+        <div id="interviewSession" class="interview-session">
+            <div class="interview-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Question 1 of 8</div>
+            </div>
+
+            <div class="interview-question" id="interviewQuestion">
+                <div class="question-number" id="questionNumber">Question 1 of 8</div>
+                <div class="question-text" id="questionText">Loading question...</div>
+                <div class="question-timer" id="questionTimer">02:00</div>
+            </div>
+
+            <div class="video-container" id="videoContainer">
+                <div class="recording-indicator" id="recordingIndicator">
+                    <i class="fas fa-circle"></i> RECORDING
+                </div>
+                <div class="video-placeholder">
+                    <i class="fas fa-video"></i>
+                    <p>Camera Preview</p>
+                    <p style="font-size: 14px; opacity: 0.7;">Your interview responses will be recorded</p>
+                </div>
+            </div>
+
+            <div class="interview-controls">
+                <button class="control-btn start" id="startRecordingBtn" onclick="startRecording()">
+                    <i class="fas fa-microphone"></i> Start Recording
+                </button>
+                <button class="control-btn stop" id="stopRecordingBtn" onclick="stopRecording()" disabled>
+                    <i class="fas fa-stop"></i> Stop Recording
+                </button>
+                <button class="control-btn next" id="nextQuestionBtn" onclick="nextQuestion()" disabled>
+                    Next Question <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Interview Feedback -->
+        <div id="interviewFeedback" class="interview-feedback hidden">
+            <div class="feedback-header">
+                <div class="feedback-score" id="overallScore">85%</div>
+                <h3>Interview Complete!</h3>
+                <p>Here's your performance analysis</p>
+            </div>
+
+            <div class="feedback-metrics">
+                <div class="metric-card">
+                    <div class="metric-value" id="speechClarity" style="color: var(--primary);">85%</div>
+                    <div class="metric-label">Speech Clarity</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="eyeContact" style="color: var(--secondary);">78%</div>
+                    <div class="metric-label">Eye Contact</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="confidence" style="color: var(--accent);">92%</div>
+                    <div class="metric-label">Confidence</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="expression" style="color: var(--danger);">88%</div>
+                    <div class="metric-label">Expression Variety</div>
+                </div>
+            </div>
+
+            <div class="feedback-comments">
+                <h4>Detailed Feedback</h4>
+                <p id="feedbackText">Your interview performance was excellent! You demonstrated strong communication skills and confidence throughout the session. Your responses were well-structured and provided relevant examples. Consider working on maintaining eye contact and varying your tone to make your delivery more engaging.</p>
+            </div>
+
+            <div class="interview-actions">
+                <button class="action-btn primary" onclick="startNewInterview()">
+                    <i class="fas fa-redo"></i> Practice Again
+                </button>
+                <button class="action-btn secondary" onclick="viewHistory()">
+                    <i class="fas fa-history"></i> View History
+                </button>
+            </div>
+        </div>
+
+        <!-- Interview History -->
+        <div id="interviewHistory" class="interview-history hidden">
+            <h3 style="margin-bottom: 20px;">Previous Interview Sessions</h3>
+            <div id="historyList">
+                <!-- History items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedInterviewType = null;
+        let currentInterview = null;
+        let currentQuestionIndex = 0;
+        let questionTimer = null;
+        let questionTimeRemaining = 120; // 2 minutes per question
+        let isRecording = false;
+        let interviewResponses = [];
+
+        // Interview questions database
+        const interviewQuestions = {
+            technical: [
+                "Tell me about a challenging technical problem you've solved recently.",
+                "How do you approach debugging a complex issue in production?",
+                "Explain the difference between a stack and a queue.",
+                "What are the key principles of object-oriented programming?",
+                "How would you design a scalable web application?",
+                "What's your experience with version control systems like Git?",
+                "How do you ensure code quality in your projects?",
+                "Describe a time when you had to learn a new technology quickly.",
+                "What are microservices and what are their advantages?",
+                "How do you handle database optimization?",
+                "Explain the concept of RESTful APIs.",
+                "What's your approach to testing and quality assurance?",
+                "How do you stay updated with the latest technology trends?",
+                "Describe your experience with cloud platforms.",
+                "What are the security considerations in web development?"
+            ],
+            behavioral: [
+                "Tell me about a time you had to work with a difficult team member.",
+                "Describe a situation where you had to meet a tight deadline.",
+                "How do you handle conflict in the workplace?",
+                "Give an example of a time you showed leadership.",
+                "Describe a time when you had to adapt to significant changes.",
+                "How do you prioritize tasks when you have multiple deadlines?",
+                "Tell me about a time you made a mistake and how you handled it.",
+                "Describe your ideal work environment.",
+                "How do you handle stress and pressure?",
+                "Give an example of a time you went above and beyond your duties.",
+                "How do you handle criticism?",
+                "Describe a time when you had to work with minimal supervision.",
+                "What's your approach to teamwork and collaboration?",
+                "How do you handle failure or setbacks?",
+                "What motivates you in your work?"
+            ],
+            general: [
+                "Tell me about yourself.",
+                "Why are you interested in this position?",
+                "What do you know about our company?",
+                "What are your greatest strengths?",
+                "What is your biggest weakness?",
+                "Where do you see yourself in five years?",
+                "Why should we hire you?",
+                "What are your salary expectations?",
+                "When can you start?",
+                "Do you have any questions for us?",
+                "What makes you unique?",
+                "How do you handle stress?",
+                "What are your career goals?",
+                "Describe your work ethic.",
+                "What do you do in your free time?"
+            ],
+            leadership: [
+                "Describe your leadership style.",
+                "How do you motivate your team members?",
+                "Tell me about a time you had to make a difficult decision.",
+                "How do you handle underperforming team members?",
+                "What's your approach to delegation?",
+                "Describe a time when you had to manage conflicting priorities.",
+                "How do you build trust within your team?",
+                "What's your approach to giving feedback?",
+                "How do you handle team conflicts?",
+                "Describe your experience with strategic planning.",
+                "How do you measure team success?",
+                "What's your approach to mentoring and developing others?",
+                "How do you handle resistance to change?",
+                "Describe a time when you had to lead through a crisis.",
+                "What makes a good leader in your opinion?"
+            ]
+        };
+
+        // Select interview type
+        function selectInterviewType(type) {
+            selectedInterviewType = type;
+            
+            // Update UI
+            document.querySelectorAll('.interview-type-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelector(`[data-type="${type}"]`).classList.add('selected');
+        }
+
+        // Start interview
+        function startInterview() {
+            const title = document.getElementById('interviewTitle').value;
+            const numQuestions = parseInt(document.getElementById('numQuestions').value);
+
+            if (!selectedInterviewType || !title) {
+                alert('Please select an interview type and enter a title');
+                return;
+            }
+
+            // Initialize interview
+            currentInterview = {
+                type: selectedInterviewType,
+                title: title,
+                totalQuestions: numQuestions,
+                questions: [],
+                responses: [],
+                startTime: new Date()
+            };
+
+            // Generate questions
+            const questionPool = interviewQuestions[selectedInterviewType];
+            currentInterview.questions = shuffleArray(questionPool).slice(0, numQuestions);
+
+            // Hide setup and show session
+            document.getElementById('interviewSetup').classList.add('hidden');
+            document.getElementById('interviewSession').style.display = 'block';
+
+            // Start first question
+            currentQuestionIndex = 0;
+            displayQuestion();
+        }
+
+        // Display current question
+        function displayQuestion() {
+            const question = currentInterview.questions[currentQuestionIndex];
+            
+            // Update progress
+            const progress = ((currentQuestionIndex + 1) / currentInterview.totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = 
+                `Question ${currentQuestionIndex + 1} of ${currentInterview.totalQuestions}`;
+            
+            // Update question display
+            document.getElementById('questionNumber').textContent = 
+                `Question ${currentQuestionIndex + 1} of ${currentInterview.totalQuestions}`;
+            document.getElementById('questionText').textContent = question;
+            
+            // Reset timer
+            questionTimeRemaining = 120;
+            updateQuestionTimer();
+            
+            // Reset UI state
+            document.getElementById('startRecordingBtn').disabled = false;
+            document.getElementById('stopRecordingBtn').disabled = true;
+            document.getElementById('nextQuestionBtn').disabled = true;
+            document.getElementById('recordingIndicator').classList.remove('active');
+            
+            isRecording = false;
+            
+            // Start question timer
+            startQuestionTimer();
+        }
+
+        // Start question timer
+        function startQuestionTimer() {
+            if (questionTimer) {
+                clearInterval(questionTimer);
+            }
+            
+            questionTimer = setInterval(() => {
+                questionTimeRemaining--;
+                updateQuestionTimer();
+                
+                if (questionTimeRemaining <= 0) {
+                    // Auto-stop recording if time is up
+                    if (isRecording) {
+                        stopRecording();
+                    }
+                    clearInterval(questionTimer);
+                }
+            }, 1000);
+        }
+
+        // Update question timer display
+        function updateQuestionTimer() {
+            const minutes = Math.floor(questionTimeRemaining / 60);
+            const seconds = questionTimeRemaining % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const timerElement = document.getElementById('questionTimer');
+            timerElement.textContent = display;
+            
+            // Add warning styling when time is low
+            if (questionTimeRemaining <= 30) {
+                timerElement.style.background = '#ef4444';
+            } else {
+                timerElement.style.background = '#ef4444';
+            }
+        }
+
+        // Start recording
+        function startRecording() {
+            isRecording = true;
+            
+            // Update UI
+            document.getElementById('startRecordingBtn').disabled = true;
+            document.getElementById('stopRecordingBtn').disabled = false;
+            document.getElementById('recordingIndicator').classList.add('active');
+            
+            // Simulate recording (in real app, this would start actual recording)
+            console.log(`Started recording for question ${currentQuestionIndex + 1}`);
+        }
+
+        // Stop recording
+        function stopRecording() {
+            isRecording = false;
+            
+            // Clear timer
+            if (questionTimer) {
+                clearInterval(questionTimer);
+                questionTimer = null;
+            }
+            
+            // Update UI
+            document.getElementById('startRecordingBtn').disabled = true;
+            document.getElementById('stopRecordingBtn').disabled = true;
+            document.getElementById('nextQuestionBtn').disabled = false;
+            document.getElementById('recordingIndicator').classList.remove('active');
+            
+            // Save response
+            const response = {
+                questionIndex: currentQuestionIndex,
+                question: currentInterview.questions[currentQuestionIndex],
+                timeUsed: 120 - questionTimeRemaining,
+                recordedAt: new Date()
+            };
+            
+            currentInterview.responses.push(response);
+            
+            console.log(`Stopped recording for question ${currentQuestionIndex + 1}`);
+        }
+
+        // Move to next question
+        function nextQuestion() {
+            if (currentQuestionIndex < currentInterview.totalQuestions - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+            } else {
+                finishInterview();
+            }
+        }
+
+        // Finish interview
+        function finishInterview() {
+            // Hide session
+            document.getElementById('interviewSession').style.display = 'none';
+            
+            // Calculate metrics (simulated)
+            const metrics = {
+                speech_clarity: Math.floor(Math.random() * 20) + 75, // 75-95%
+                eye_contact: Math.floor(Math.random() * 20) + 70,    // 70-90%
+                confidence: Math.floor(Math.random() * 20) + 80,     // 80-100%
+                expression_variety: Math.floor(Math.random() * 20) + 75 // 75-95%
+            };
+            
+            const overallScore = Math.round(
+                (metrics.speech_clarity + metrics.eye_contact + metrics.confidence + metrics.expression_variety) / 4
+            );
+            
+            // Generate feedback
+            const feedback = generateInterviewFeedback(metrics);
+            
+            // Update feedback display
+            document.getElementById('overallScore').textContent = `${overallScore}%`;
+            document.getElementById('speechClarity').textContent = `${metrics.speech_clarity}%`;
+            document.getElementById('eyeContact').textContent = `${metrics.eye_contact}%`;
+            document.getElementById('confidence').textContent = `${metrics.confidence}%`;
+            document.getElementById('expression').textContent = `${metrics.expression_variety}%`;
+            document.getElementById('feedbackText').textContent = feedback;
+            
+            // Save interview to history
+            saveInterviewToHistory(overallScore, metrics);
+            
+            // Show feedback
+            document.getElementById('interviewFeedback').classList.remove('hidden');
+        }
+
+        // Generate interview feedback
+        function generateInterviewFeedback(metrics) {
+            const score = Math.round(
+                (metrics.speech_clarity + metrics.eye_contact + metrics.confidence + metrics.expression_variety) / 4
+            );
+            
+            let feedback = "";
+            
+            if (score >= 90) {
+                feedback = "Outstanding interview performance! You demonstrated exceptional communication skills, confidence, and professionalism. Your responses were well-structured and insightful. You showed strong technical knowledge and excellent interpersonal skills. This level of performance would impress any interviewer.";
+            } else if (score >= 80) {
+                feedback = "Excellent interview performance! You showed strong communication skills and confidence throughout the session. Your responses were thoughtful and well-articulated. You demonstrated good technical understanding and professional demeanor. With minor refinements, you'll be an exceptional candidate.";
+            } else if (score >= 70) {
+                feedback = "Good interview performance! You demonstrated solid communication skills and reasonable confidence. Your responses showed good understanding of the topics discussed. To improve further, focus on providing more specific examples, maintaining better eye contact, and varying your tone to keep the interviewer engaged.";
+            } else if (score >= 60) {
+                feedback = "Fair interview performance with room for improvement. You showed basic communication skills but could benefit from more practice. Focus on structuring your responses more clearly, maintaining confidence even under pressure, and providing concrete examples from your experience. Consider practicing with more mock interviews.";
+            } else {
+                feedback = "Your interview performance needs improvement. Don't be discouraged - interview skills develop with practice! Focus on building confidence, speaking clearly and at a moderate pace, and preparing structured responses to common questions. Practice maintaining eye contact and use the STAR method (Situation, Task, Action, Result) for behavioral questions.";
+            }
+            
+            // Add specific suggestions based on metrics
+            feedback += "\n\nSpecific areas to focus on:";
+            
+            if (metrics.speech_clarity < 75) {
+                feedback += "\n• Work on speaking more clearly and at a moderate pace";
+            }
+            if (metrics.eye_contact < 75) {
+                feedback += "\n• Practice maintaining better eye contact during conversations";
+            }
+            if (metrics.confidence < 80) {
+                feedback += "\n• Build confidence through more practice and preparation";
+            }
+            if (metrics.expression_variety < 75) {
+                feedback += "\n• Vary your tone and expressions to keep responses engaging";
+            }
+            
+            return feedback;
+        }
+
+        // Save interview to history
+        function saveInterviewToHistory(score, metrics) {
+            const token = localStorage.getItem('studygenie_token');
+            if (!token) return;
+            
+            const interviewData = {
+                title: currentInterview.title,
+                type: currentInterview.type,
+                score: score,
+                metrics: JSON.stringify(metrics),
+                transcript: JSON.stringify(currentInterview.responses),
+                feedback: generateInterviewFeedback(metrics)
+            };
+            
+            fetch('http://localhost:5000/api/submit-interview', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    interview_id: Date.now(), // Use timestamp as ID
+                    transcript: JSON.stringify(currentInterview.responses),
+                    video_data: null
+                })
+            })
+            .catch(error => {
+                console.error('Error saving interview:', error);
+            });
+        }
+
+        // Start new interview
+        function startNewInterview() {
+            document.getElementById('interviewFeedback').classList.add('hidden');
+            document.getElementById('interviewSetup').classList.remove('hidden');
+            
+            // Reset form
+            selectedInterviewType = null;
+            document.querySelectorAll('.interview-type-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById('interviewTitle').value = '';
+            
+            currentInterview = null;
+            currentQuestionIndex = 0;
+            interviewResponses = [];
+        }
+
+        // View interview history
+        function viewHistory() {
+            loadInterviewHistory();
+            document.getElementById('interviewFeedback').classList.add('hidden');
+            document.getElementById('interviewHistory').classList.remove('hidden');
+        }
+
+        // Load interview history
+        function loadInterviewHistory() {
+            const token = localStorage.getItem('studygenie_token');
+            if (!token) return;
+            
+            fetch('http://localhost:5000/api/interviews', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                displayInterviewHistory(data.interviews);
+            })
+            .catch(error => {
+                console.error('Error loading interview history:', error);
+            });
+        }
+
+        // Display interview history
+        function displayInterviewHistory(interviews) {
+            const historyList = document.getElementById('historyList');
+            
+            if (!interviews || interviews.length === 0) {
+                historyList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--gray);">
+                        <p>No interview sessions yet</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            historyList.innerHTML = interviews.map(interview => {
+                const metrics = interview.metrics ? JSON.parse(interview.metrics) : null;
+                const avgScore = metrics ? 
+                    Math.round((metrics.eye_contact + metrics.confidence + metrics.speech_clarity + metrics.expression_variety) / 4) : 0;
+                
+                return `
+                    <div class="history-item">
+                        <div class="history-info">
+                            <h4>${interview.title}</h4>
+                            <p>${interview.interview_type} • ${new Date(interview.created_at).toLocaleDateString()}</p>
+                        </div>
+                        <div class="history-score">${avgScore}%</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Utility function to shuffle array
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load any existing interview history
+            loadInterviewHistory();
+        });
+    </script>
+</body>
+</html>

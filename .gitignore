@@ -1,0 +1,16 @@
+# Environment variables
+env/
+*.env
+
+# Uploads and user-generated content
+uploads/
+instances/
+
+# Runtime data
+*.db
+*.sqlite
+*.log
+
+# Python
+__pycache__/
+*.pyc

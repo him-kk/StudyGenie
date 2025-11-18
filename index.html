@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyGenie - AI Study & Interview Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+<base target="_blank">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-hat-wizard"></i>
+            <h1>StudyGenie</h1>
+        </div>
+        
+        <div class="menu-item active" data-page="dashboard">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </div>
+        
+        <div class="menu-item" data-page="books">
+            <i class="fas fa-book"></i>
+            <span>Study Materials</span>
+        </div>
+        
+        <div class="menu-item" data-page="chat">
+            <i class="fas fa-comments"></i>
+            <span>Chat Assistant</span>
+        </div>
+        
+        <div class="menu-item" data-page="quiz">
+            <i class="fas fa-question-circle"></i>
+            <span>Quiz Generator</span>
+        </div>
+        
+        <div class="menu-item" data-page="mock-test">
+            <i class="fas fa-file-alt"></i>
+            <span>Mock Exams</span>
+        </div>
+        
+        <div class="menu-item" data-page="mock-interview">
+            <i class="fas fa-video"></i>
+            <span>Interview Practice</span>
+        </div>
+        
+        <div class="menu-item" data-page="analytics">
+            <i class="fas fa-chart-line"></i>
+            <span>Analytics</span>
+        </div>
+        
+        <div class="menu-item" data-page="settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </div>
+        
+        <div class="user-profile">
+            <div class="user-avatar">U</div>
+            <div class="user-info">
+                <div class="user-name">User</div>
+                <div class="user-role">Premium Member</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="welcome">
+                <h2 id="page-title">Welcome back!</h2>
+                <p id="page-subtitle">Your AI study assistant is ready to help you learn smarter</p>
+            </div>
+            
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search study materials, quizzes, notes...">
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div class="page-content active" id="dashboard">
+            <!-- Stats Overview -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Documents Uploaded</div>
+                        <div class="card-icon bg-primary">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">
+                        <i class="fas fa-arrow-up"></i> 0 new this week
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: var(--gradient);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Quizzes Completed</div>
+                        <div class="card-icon bg-secondary">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">
+                        <i class="fas fa-chart-line"></i> Average score: 0%
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: linear-gradient(135deg, var(--secondary), #059669);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Interview Practice</div>
+                        <div class="card-icon bg-accent">
+                            <i class="fas fa-video"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">
+                        <i class="fas fa-star"></i> Last score: 0%
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: linear-gradient(135deg, var(--accent), #d97706);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Study Hours</div>
+                        <div class="card-icon bg-danger">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">
+                        <i class="fas fa-fire"></i> +0h this week
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: linear-gradient(135deg, var(--danger), #dc2626);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study Modules -->
+            <div class="section-title">AI-Powered Learning Modules</div>
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-header" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">
+                        <div class="module-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="module-title">Chat Assistant</div>
+                    </div>
+                    <div class="module-content">
+                        <div class="module-description">
+                            Ask questions about your study materials and get instant AI-powered answers with citations and page references.
+                        </div>
+                        <button class="module-button" data-navigate="chat">Start Chatting</button>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <div class="module-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="module-title">Quiz Generator</div>
+                    </div>
+                    <div class="module-content">
+                        <div class="module-description">
+                            Generate custom quizzes from your study materials with multiple choice questions.
+                        </div>
+                        <button class="module-button" data-navigate="quiz">Create Quiz</button>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <div class="module-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="module-title">Mock Exams</div>
+                    </div>
+                    <div class="module-content">
+                        <div class="module-description">
+                            Create timed exams from your notes to simulate real test conditions.
+                        </div>
+                        <button class="module-button" onclick="window.open('mock-exam.html', '_blank')">Start Exam</button>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                        <div class="module-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="module-title">Interview Practice</div>
+                    </div>
+                    <div class="module-content">
+                        <div class="module-description">
+                            Practice mock interviews with AI feedback on your answers and communication.
+                        </div>
+                        <button class="module-button" onclick="window.open('interview-practice.html', '_blank')">Start Practice</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="section-title">Recent Activity</div>
+            <div class="activity-list" id="recentActivity">
+                <div style="text-align: center; padding: 40px; color: var(--gray);">
+                    <i class="fas fa-history" style="font-size: 48px; margin-bottom: 15px; opacity: 0.5;"></i>
+                    <p>No recent activity yet. Start by uploading a document!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Books Page -->
+        <div class="page-content" id="books">
+            <div class="section-title">Study Materials</div>
+            <p class="section-subtitle">Upload and manage your study materials, books, and notes</p>
+            
+            <div class="books-grid" id="booksGrid">
+                <div style="grid-column: 1 / -1; text-align: center; padding: 60px; color: var(--gray);">
+                    <i class="fas fa-book-open" style="font-size: 64px; margin-bottom: 20px; opacity: 0.3;"></i>
+                    <p style="font-size: 18px; margin-bottom: 20px;">No documents uploaded yet</p>
+                    <p>Upload your first document to get started!</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="module-button upload-btn">
+                    <i class="fas fa-plus"></i> Upload New Document
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Page -->
+        <div class="page-content" id="chat">
+            <div class="section-title">AI Chat Assistant</div>
+            <p class="section-subtitle">Ask questions about your study materials and get AI-powered answers</p>
+            
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <h3 style="margin-bottom: 15px;">Select Document</h3>
+                    <select id="chatDocumentSelect" style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 20px;">
+                        <option value="">Choose a document...</option>
+                    </select>
+                    
+                    <h3 style="margin-bottom: 15px;">Suggested Questions</h3>
+                    <div id="suggestedQuestions" style="display: flex; flex-direction: column; gap: 10px;">
+                        <div class="suggested-question">
+                            What are the main topics covered in this material?
+                        </div>
+                        <div class="suggested-question">
+                            Can you summarize the key concepts?
+                        </div>
+                        <div class="suggested-question">
+                            What are the most important points to remember?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <i class="fas fa-robot"></i>
+                        <span id="chatDocumentName">Select a document to start chatting</span>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            Hello! I'm your StudyGenie assistant. Select a document and ask me anything about your study materials!
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Type your question here...">
+                        <button id="chatSendBtn">Send <i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div class="page-content" id="quiz">
+            <div class="section-title">Quiz Generator</div>
+            <p class="section-subtitle">Test your knowledge with AI-generated quizzes</p>
+            
+            <!-- Quiz Container (hidden by default) -->
+            <div class="quiz-container" id="quizContainer" style="display: none;">
+                <div class="quiz-header">
+                    <h2 id="quizTitle">Quiz</h2>
+                    <p id="quizInfo">Loading...</p>
+                </div>
+                
+                <div class="quiz-progress">
+                    <div class="quiz-progress-fill" id="quizProgressBar"></div>
+                </div>
+                
+                <div id="quizQuestionContent"></div>
+                
+                <div class="quiz-navigation">
+                    <button class="quiz-btn prev" id="quizPrevBtn">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="quiz-btn next" id="quizNextBtn">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Quiz Generator Form -->
+            <div id="quizGenerator">
+                <div class="section-title">Generate New Quiz</div>
+                <div style="background: white; border-radius: 16px; padding: 22px; box-shadow: var(--card-shadow);">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Select Document</label>
+                            <select id="quizDocumentSelect" style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px;">
+                                <option value="">Choose a document...</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Number of Questions</label>
+                            <input type="number" id="quizNumQuestions" value="10" min="5" max="20" style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px;">
+                        </div>
+                        
+                        <div style="grid-column: 1 / -1;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Difficulty</label>
+                            <select id="quizDifficulty" style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px;">
+                                <option value="easy">Easy</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button class="module-button" id="generateQuizBtn" style="margin-top: 25px;">
+                        Generate Quiz <i class="fas fa-magic"></i>
+                    </button>
+                </div>
+                
+                <!-- Saved Quizzes -->
+                <div style="margin-top: 30px;">
+                    <div class="section-title">Your Quizzes</div>
+                    <div id="savedQuizzes"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mock Test Page -->
+        <div class="page-content" id="mock-test">
+            <div class="section-title">Mock Exams</div>
+            <p class="section-subtitle">Simulate real exam conditions with timed tests</p>
+            
+            <div class="test-list" id="testList">
+                <div style="text-align: center; padding: 40px; color: var(--gray);">
+                    <i class="fas fa-clipboard-list" style="font-size: 48px; margin-bottom: 15px; opacity: 0.5;"></i>
+                    <p>No mock tests created yet</p>
+                    <button class="module-button" style="margin-top: 20px;" onclick="window.open('mock-exam.html', '_blank')">
+                        <i class="fas fa-plus"></i> Create Mock Exam
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mock Interview Page -->
+        <div class="page-content" id="mock-interview">
+            <div class="section-title">Interview Practice</div>
+            <p class="section-subtitle">Practice interviews with AI feedback on your performance</p>
+            
+            <div class="interview-container">
+                <div class="interview-header">
+                    <h2>Mock Interview Session</h2>
+                    <p>Practice common technical and behavioral questions</p>
+                </div>
+                
+                <div class="interview-content">
+                    <div class="video-container">
+                        <i class="fas fa-video"></i>
+                        <span style="position: relative; z-index: 1;">Camera Preview (Coming Soon)</span>
+                    </div>
+                    
+                    <div class="interview-controls">
+                        <button class="control-btn start" id="startInterviewBtn">
+                            <i class="fas fa-record-vinyl"></i> Start Interview
+                        </button>
+                        <button class="control-btn stop" id="stopInterviewBtn" disabled>
+                            <i class="fas fa-stop"></i> Stop Recording
+                        </button>
+                    </div>
+                    
+                    <div class="feedback-container">
+                        <div class="feedback-title">Performance Feedback</div>
+                        <div class="feedback-items">
+                            <div class="feedback-item">
+                                <h4>Speech Clarity</h4>
+                                <p id="speechClarity">--</p>
+                            </div>
+                            <div class="feedback-item">
+                                <h4>Eye Contact</h4>
+                                <p id="eyeContact">--</p>
+                            </div>
+                            <div class="feedback-item">
+                                <h4>Confidence</h4>
+                                <p id="confidence">--</p>
+                            </div>
+                            <div class="feedback-item">
+                                <h4>Expression</h4>
+                                <p id="expression">--</p>
+                            </div>
+                        </div>
+                        <div id="detailedFeedback" style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px; display: none;">
+                            <h4 style="margin-bottom: 10px;">Detailed Feedback:</h4>
+                            <p id="feedbackText"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <div class="section-title">Previous Interview Sessions</div>
+                <div class="activity-list" id="interviewHistory"></div>
+            </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div class="page-content" id="analytics">
+            <div class="section-title">Learning Analytics</div>
+            <p class="section-subtitle">Track your progress and performance</p>
+            
+            <div class="dashboard-grid" id="analyticsStats">
+                <!-- Stats will be loaded here -->
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <div class="section-title">Recent Activity</div>
+                <div class="activity-list" id="analyticsActivity"></div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="page-content" id="settings">
+            <div class="section-title">Settings</div>
+            <p class="section-subtitle">Manage your account and preferences</p>
+            
+            <div style="background: white; border-radius: 16px; padding: 25px; box-shadow: var(--card-shadow); max-width: 600px;">
+                <h3 style="margin-bottom: 20px;">Account Information</h3>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Username</label>
+                    <input type="text" id="settingsUsername" readonly style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb;">
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email</label>
+                    <input type="email" id="settingsEmail" style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px;">
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">New Password (leave blank to keep current)</label>
+                    <input type="password" id="settingsPassword" placeholder="Enter new password" style="width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px;">
+                </div>
+                
+                <button class="module-button" id="saveSettingsBtn">
+                    Save Changes <i class="fas fa-save"></i>
+                </button>
+                
+                <button class="module-button" id="logoutBtn" style="background: var(--danger); margin-left: 10px;">
+                    Logout <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating action button -->
+        <div class="floating-btn" id="floatingBtn">
+            <i class="fas fa-robot"></i>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center;">
+        <div style="text-align: center; color: white;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 48px; margin-bottom: 20px;"></i>
+            <p id="loadingText" style="font-size: 18px;">Loading...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
